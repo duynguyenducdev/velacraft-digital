@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VelaCraft CRM — Theo Dõi Mục Tiêu $1,000/Tháng</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1120; --panel: #111a2e; --border: rgba(255,255,255,0.08);
+      --text: #f8fafc; --muted: #94a3b8; --primary: #6366f1; --green: #10b981; --amber: #f59e0b; --red: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--text); padding: 24px; }
+    .container { max-width: 1160px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .btn {
+      padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 0.88rem;
+      border: none; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-ghost { background: var(--panel); color: var(--text); border: 1px solid var(--border); }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    .kpi-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+    .kpi-val { font-size: 1.8rem; font-weight: 800; margin-top: 6px; }
+    .bar-bg { height: 10px; background: #1e293b; border-radius: 999px; overflow: hidden; margin-top: 10px; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--green)); width: 0%; transition: 0.3s; }
+
+    .form-grid { display: grid; grid-template-columns: repeat(5, 1fr) auto; gap: 10px; margin-bottom: 20px; }
+    input, select {
+      padding: 10px 12px; border-radius: 10px; background: #070b14;
+      border: 1px solid var(--border); color: var(--text); font-family: inherit; font-size: 0.9rem;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; }
+    .badge { padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
+    .s-Won { background: rgba(16,185,129,0.2); color: #6ee7b7; }
+    .s-Proposal { background: rgba(245,158,11,0.2); color: #fcd34d; }
+    .s-Contacted, .s-Demo { background: rgba(99,102,241,0.2); color: #a5b4fc; }
+    .s-New { background: rgba(148,163,184,0.2); color: #e2e8f0; }
+
+    @media (max-width: 900px) {
+      .kpi-grid, .form-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1 style="font-size:1.5rem;">📊 VelaCraft CRM — Mục tiêu $1,000/tháng</h1>
+        <p style="color:var(--muted);font-size:0.9rem;">Quản lý danh sách khách hàng tiềm năng, tự đồng bộ từ Website và xuất file CSV.</p>
+      </div>
+      <div style="display:flex;gap:10px;">
+        <button class="btn btn-ghost" onclick="exportCSV()">⬇ Xuất CSV</button>
+        <a href="../website/index.html" class="btn btn-primary">Mở Website Agency</a>
+      </div>
+    </header>
+
+    <div class="kpi-grid">
+      <div class="card">
+        <div class="kpi-label">Doanh thu đã chốt (Won)</div>
+        <div class="kpi-val" id="kWon">$0</div>
+        <div class="bar-bg"><div class="bar-fill" id="goalBar"></div></div>
+        <div style="font-size:0.78rem;color:var(--muted);margin-top:6px;" id="goalText">0% mục tiêu $1,000/tháng</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Đang báo giá (Pipeline)</div>
+        <div class="kpi-val" id="kPipe">$0</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Tổng khách đã tiếp cận</div>
+        <div class="kpi-val" id="kTotal">0</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Cần thêm để đạt $1,000</div>
+        <div class="kpi-val" id="kRemain">$1,000</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:20px;">
+      <form id="addForm" class="form-grid">
+        <input id="fBiz" required placeholder="Tên doanh nghiệp / Khách" />
+        <input id="fContact" required placeholder="SĐT / Zalo / Email" />
+        <input id="fNiche" placeholder="Ngách (Nha khoa, Cafe...)" value="Nha khoa" />
+        <select id="fValue">
+          <option value="299">Starter ($299)</option>
+          <option value="499" selected>Growth + AI ($499)</option>
+          <option value="99">Monthly Care ($99)</option>
+        </select>
+        <select id="fStatus">
+          <option value="New Lead">New Lead</option>
+          <option value="Contacted">Contacted</option>
+          <option value="Demo Sent">Demo Sent</option>
+          <option value="Proposal">Proposal</option>
+          <option value="Won">Won (Đã chốt)</option>
+        </select>
+        <button type="submit" class="btn btn-primary">+ Thêm</button>
+      </form>
+    </div>
+
+    <div class="card" style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>Ngày</th><th>Doanh nghiệp</th><th>Liên hệ</th><th>Ngách</th><th>Giá trị</th><th>Trạng thái</th><th>Thao tác</th>
+          </tr>
+        </thead>
+        <tbody id="leadBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const defaultLeads = [
+      { id: 1, date: '2026-12-19', business: 'Nha khoa Tâm An (Mẫu)', contact: '0901 234 567', niche: 'Nha khoa', value: 499, status: 'Proposal' },
+      { id: 2, date: '2026-12-19', business: 'Mộc Coffee Roasters (Mẫu)', contact: 'hello@moccoffee.vn', niche: 'F&B', value: 299, status: 'Demo Sent' },
+      { id: 3, date: '2026-12-19', business: 'Peak Dental Austin (Mẫu)', contact: 'info@peakdental.com', niche: 'US Clinic', value: 499, status: 'Contacted' }
+    ];
+
+    function getLeads() {
+      const saved = localStorage.getItem('velacraft_crm_leads');
+      if (!saved) {
+        localStorage.setItem('velacraft_crm_leads', JSON.stringify(defaultLeads));
+        return [...defaultLeads];
+      }
+      return JSON.parse(saved);
+    }
+
+    function saveLeads(list) {
+      localStorage.setItem('velacraft_crm_leads', JSON.stringify(list));
+      render();
+    }
+
+    function updateStatus(id, newStatus) {
+      const list = getLeads().map(l => l.id === id ? { ...l, status: newStatus } : l);
+      saveLeads(list);
+    }
+
+    function deleteLead(id) {
+      const list = getLeads().filter(l => l.id !== id);
+      saveLeads(list);
+    }
+
+    function render() {
+      const leads = getLeads();
+      const won = leads.filter(l => l.status === 'Won').reduce((s, l) => s + Number(l.value || 0), 0);
+      const pipe = leads.filter(l => l.status !== 'Won').reduce((s, l) => s + Number(l.value || 0), 0);
+      const pct = Math.min(100, Math.round((won / 1000) * 100));
+
+      document.getElementById('kWon').textContent = '$' + won.toLocaleString();
+      document.getElementById('kPipe').textContent = '$' + pipe.toLocaleString();
+      document.getElementById('kTotal').textContent = leads.length;
+      document.getElementById('kRemain').textContent = '$' + Math.max(0, 1000 - won).toLocaleString();
+      document.getElementById('goalBar').style.width = pct + '%';
+      document.getElementById('goalText').textContent = `${pct}% mục tiêu $1,000/tháng`;
+
+      document.getElementById('leadBody').innerHTML = leads.map(l => {
+        const cls = 's-' + (l.status || 'New').split(' ')[0];
+        return `<tr>
+          <td>${l.date || ''}</td>
+          <td><strong>${l.business}</strong></td>
+          <td>${l.contact}</td>
+          <td>${l.niche || '-'}</td>
+          <td>$${l.value}</td>
+          <td>
+            <select onchange="updateStatus(${l.id}, this.value)" style="padding:6px 8px;font-size:0.82rem;">
+              ${['New Lead','Contacted','Demo Sent','Proposal','Won'].map(s => `<option value="${s}" ${l.status===s?'selected':''}>${s}</option>`).join('')}
+            </select>
+          </td>
+          <td><button onclick="deleteLead(${l.id})" style="background:none;border:none;color:#f87171;cursor:pointer;font-weight:700;">Xóa</button></td>
+        </tr>`;
+      }).join('');
+    }
+
+    document.getElementById('addForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const list = getLeads();
+      list.unshift({
+        id: Date.now(),
+        date: new Date().toISOString().slice(0, 10),
+        business: document.getElementById('fBiz').value.trim(),
+        contact: document.getElementById('fContact').value.trim(),
+        niche: document.getElementById('fNiche').value.trim(),
+        value: Number(document.getElementById('fValue').value),
+        status: document.getElementById('fStatus').value
+      });
+      saveLeads(list);
+      e.target.reset();
+    });
+
+    function exportCSV() {
+      const leads = getLeads();
+      const rows = [['Date','Business','Contact','Niche','Value_USD','Status']];
+      leads.forEach(l => rows.push([l.date, l.business, l.contact, l.niche, l.value, l.status]));
+      const csv = rows.map(r => r.map(v => `"${String(v||'').replace(/"/g,'""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'velacraft-crm-leads.csv';
+      a.click();
+    }
+
+    render();
+  </script>
+</body>
+</html>

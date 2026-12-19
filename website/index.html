@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VelaCraft Digital — Website Chuyển Đổi Cao & Tự Động Hóa AI</title>
+  <meta name="description" content="Thiết kế Website, Landing Page chuyển đổi cao và hệ thống tự động hóa AI bàn giao trong 72 giờ cho doanh nghiệp vừa và nhỏ." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-elev: #0f1629;
+      --bg-card: #131c33;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --accent: #22d3ee;
+      --success: #10b981;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+    /* Nav */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(7, 11, 20, 0.8);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 72px;
+    }
+    .logo {
+      font-weight: 800; font-size: 1.25rem; letter-spacing: -0.02em;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .logo-mark {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: grid; place-items: center; font-weight: 800; color: #fff;
+    }
+    .nav-links { display: flex; align-items: center; gap: 28px; font-size: 0.94rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .lang-btn {
+      background: var(--bg-card); border: 1px solid var(--border); color: var(--text);
+      padding: 8px 12px; border-radius: 10px; font-weight: 600; font-size: 0.85rem; cursor: pointer;
+    }
+    .lang-btn:hover { border-color: var(--primary); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 22px; border-radius: 12px; font-weight: 600; font-size: 0.95rem;
+      cursor: pointer; border: none; transition: all 0.2s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #4f46e5);
+      color: #fff; box-shadow: 0 10px 30px -10px rgba(99, 102, 241, 0.7);
+    }
+    .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .btn-secondary {
+      background: var(--bg-card); color: var(--text); border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: rgba(255,255,255,0.22); background: #192442; }
+
+    /* Hero */
+    .hero {
+      padding: 96px 0 72px; text-align: center; position: relative;
+    }
+    .hero::before {
+      content: ""; position: absolute; top: -80px; left: 50%; transform: translateX(-50%);
+      width: 680px; height: 420px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(99,102,241,0.24), transparent 70%);
+      pointer-events: none; z-index: -1;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px; font-size: 0.84rem; font-weight: 600;
+      background: rgba(99, 102, 241, 0.14); color: #a5b4fc;
+      border: 1px solid rgba(99, 102, 241, 0.3); margin-bottom: 24px;
+    }
+    .badge-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 800;
+      line-height: 1.12; letter-spacing: -0.03em; max-width: 860px; margin: 0 auto 20px;
+    }
+    .gradient-text {
+      background: linear-gradient(90deg, #a5b4fc, var(--accent));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      font-size: 1.12rem; color: var(--muted); max-width: 650px; margin: 0 auto 36px;
+    }
+    .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-bottom: 56px; }
+    .metrics {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+      max-width: 760px; margin: 0 auto; padding: 24px;
+      background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius);
+    }
+    .metric strong { display: block; font-size: 1.6rem; font-weight: 800; color: #fff; }
+    .metric span { font-size: 0.85rem; color: var(--muted); }
+
+    /* Sections */
+    section { padding: 80px 0; }
+    .section-head { text-align: center; max-width: 680px; margin: 0 auto 52px; }
+    .section-head h2 { font-size: clamp(1.75rem, 3.2vw, 2.4rem); font-weight: 800; margin-bottom: 12px; letter-spacing: -0.02em; }
+    .section-head p { color: var(--muted); font-size: 1.02rem; }
+
+    /* Portfolio / Demos */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 26px; display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover { transform: translateY(-4px); border-color: rgba(99, 102, 241, 0.45); }
+    .demo-thumb {
+      height: 165px; border-radius: 12px; margin-bottom: 20px; padding: 18px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      position: relative; overflow: hidden;
+    }
+    .thumb-1 { background: linear-gradient(135deg, #0ea5e9, #1d4ed8); }
+    .thumb-2 { background: linear-gradient(135deg, #b45309, #78350f); }
+    .thumb-3 { background: linear-gradient(135deg, #6366f1, #0f172a); }
+    .demo-tag {
+      align-self: flex-start; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 999px; background: rgba(0,0,0,0.35); color: #fff;
+    }
+    .demo-thumb-title { font-weight: 800; font-size: 1.15rem; color: #fff; }
+    .card h3 { font-size: 1.2rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.94rem; margin-bottom: 20px; }
+    .feature-list { list-style: none; margin-bottom: 24px; display: grid; gap: 10px; }
+    .feature-list li { font-size: 0.92rem; color: #cbd5e1; display: flex; align-items: flex-start; gap: 10px; }
+    .check { color: var(--success); font-weight: 800; }
+
+    /* Pricing */
+    .pricing-card.featured {
+      background: linear-gradient(180deg, rgba(99,102,241,0.18), var(--bg-card));
+      border-color: rgba(99,102,241,0.6); position: relative;
+    }
+    .popular-pill {
+      position: absolute; top: -13px; right: 20px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      color: #070b14; font-weight: 800; font-size: 0.75rem;
+      padding: 4px 12px; border-radius: 999px; text-transform: uppercase;
+    }
+    .price { font-size: 2.3rem; font-weight: 800; margin: 14px 0 4px; }
+    .price-sub { font-size: 0.88rem; color: var(--muted); margin-bottom: 20px; }
+
+    /* Process */
+    .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .step-num {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: rgba(99,102,241,0.18); color: #a5b4fc;
+      display: grid; place-items: center; font-weight: 800; margin-bottom: 14px;
+    }
+
+    /* Contact */
+    .contact-wrap {
+      display: grid; grid-template-columns: 1fr 1.15fr; gap: 36px;
+      background: var(--bg-elev); border: 1px solid var(--border);
+      border-radius: 20px; padding: 40px;
+    }
+    .form-group { margin-bottom: 16px; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; color: #cbd5e1; }
+    input, select, textarea {
+      width: 100%; padding: 12px 14px; border-radius: 10px;
+      background: var(--bg); border: 1px solid var(--border); color: var(--text);
+      font-family: inherit; font-size: 0.95rem;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); }
+    .toast {
+      display: none; margin-top: 14px; padding: 12px 14px; border-radius: 10px;
+      background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7; font-size: 0.9rem;
+    }
+
+    /* FAQ */
+    .faq-list { max-width: 780px; margin: 0 auto; display: grid; gap: 14px; }
+    details {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 18px 20px;
+    }
+    summary { font-weight: 700; cursor: pointer; list-style: none; display: flex; justify-content: space-between; }
+    details p { margin-top: 12px; color: var(--muted); font-size: 0.94rem; }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 36px 0;
+      text-align: center; color: var(--muted); font-size: 0.9rem;
+    }
+
+    @media (max-width: 900px) {
+      .grid-3, .process-grid, .contact-wrap { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .metrics { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">
+        <span class="logo-mark">V</span>
+        <span>VelaCraft Digital</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#demos" data-i18n="nav_demos">Sản phẩm mẫu</a>
+        <a href="#pricing" data-i18n="nav_pricing">Bảng giá</a>
+        <a href="#process" data-i18n="nav_process">Quy trình</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="lang-btn" id="langToggle" type="button">EN / VI</button>
+        <a href="#contact" class="btn btn-primary" data-i18n="nav_cta">Nhận demo miễn phí</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="badge">
+          <span class="badge-dot"></span>
+          <span data-i18n="hero_badge">Nhận 4 dự án mới trong tháng này — Bàn giao 72 giờ</span>
+        </div>
+        <h1 data-i18n="hero_title">
+          Website chuyển đổi cao & <span class="gradient-text">Tự động hóa AI</span> cho doanh nghiệp nhỏ
+        </h1>
+        <p data-i18n="hero_desc">
+          Giúp phòng khám, nhà hàng, spa và cửa hàng tăng đơn đặt lịch trực tuyến, tự động trả lời khách 24/7 mà không cần đội ngũ IT riêng.
+        </p>
+        <div class="hero-cta">
+          <a href="#demos" class="btn btn-primary" data-i18n="hero_btn1">Xem 3 bản Demo thực tế</a>
+          <a href="#pricing" class="btn btn-secondary" data-i18n="hero_btn2">Xem bảng giá minh bạch</a>
+        </div>
+        <div class="metrics">
+          <div class="metric">
+            <strong>72h</strong>
+            <span data-i18n="m1">Thời gian hoàn thiện bản đầu</span>
+          </div>
+          <div class="metric">
+            <strong>98/100</strong>
+            <span data-i18n="m2">Điểm tốc độ & tối ưu di động</span>
+          </div>
+          <div class="metric">
+            <strong>24/7</strong>
+            <span data-i18n="m3">AI tự động thu khách & đặt lịch</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="demos">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="demos_title">Sản phẩm mẫu chạy thực tế</h2>
+          <p data-i18n="demos_sub">Bấm vào từng dự án để trải nghiệm giao diện, đặt lịch và hệ thống tự động hóa hoạt động trực tiếp.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <div>
+              <div class="demo-thumb thumb-1">
+                <span class="demo-tag">Healthcare / Clinic</span>
+                <div class="demo-thumb-title">Lumina Dental Clinic</div>
+              </div>
+              <h3 data-i18n="d1_title">Website Nha Khoa + Chatbot Đặt Lịch</h3>
+              <p data-i18n="d1_desc">Giao diện chuẩn y khoa, bảng giá minh bạch, form đặt lịch chọn bác sĩ và trợ lý AI tư vấn 24/7.</p>
+            </div>
+            <a href="../demos/dental-clinic/index.html" target="_blank" class="btn btn-secondary" data-i18n="open_demo">Mở bản Demo →</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="demo-thumb thumb-2">
+                <span class="demo-tag">F&B / Roastery</span>
+                <div class="demo-thumb-title">Kafein Specialty Roastery</div>
+              </div>
+              <h3 data-i18n="d2_title">Website Quán Cà Phê + Menu Tương Tác</h3>
+              <p data-i18n="d2_desc">Thực đơn lọc theo danh mục, giỏ hàng đặt trước nhanh trên điện thoại và form đặt bàn nhóm.</p>
+            </div>
+            <a href="../demos/specialty-coffee/index.html" target="_blank" class="btn btn-secondary" data-i18n="open_demo">Mở bản Demo →</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="demo-thumb thumb-3">
+                <span class="demo-tag">AI Automation</span>
+                <div class="demo-thumb-title">LeadFlow AI Operations</div>
+              </div>
+              <h3 data-i18n="d3_title">Hệ Thống Tự Động Hóa Lead & Báo Cáo</h3>
+              <p data-i18n="d3_desc">Mô phỏng luồng AI tự động phân loại khách, gửi email/tin nhắn phản hồi tức thì và lưu vào CRM.</p>
+            </div>
+            <a href="../demos/ai-automation-dashboard/index.html" target="_blank" class="btn btn-secondary" data-i18n="open_demo">Mở bản Demo →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="pricing_title">Bảng giá đóng gói, không phí ẩn</h2>
+          <p data-i18n="pricing_sub">Chọn gói phù hợp với giai đoạn doanh nghiệp của bạn. Thanh toán 50% khi bắt đầu, 50% khi hài lòng và bàn giao.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card pricing-card">
+            <div>
+              <h3>Starter Landing Page</h3>
+              <div class="price">$299</div>
+              <div class="price-sub" data-i18n="p1_sub">~6.900.000đ • Thanh toán 1 lần</div>
+              <ul class="feature-list">
+                <li><span class="check">✓</span><span data-i18n="p1_f1">Thiết kế 1 trang chuyển đổi cao chuẩn mobile</span></li>
+                <li><span class="check">✓</span><span data-i18n="p1_f2">Form thu thập khách hàng nối thẳng Email/Sheets</span></li>
+                <li><span class="check">✓</span><span data-i18n="p1_f3">Tối ưu tốc độ tải & SEO cơ bản</span></li>
+                <li><span class="check">✓</span><span data-i18n="p1_f4">Bàn giao trong 72 giờ, chỉnh sửa 2 vòng</span></li>
+              </ul>
+            </div>
+            <a href="#contact" class="btn btn-secondary" onclick="selectPlan('Starter Landing Page ($299)')" data-i18n="choose_plan">Chọn gói này</a>
+          </div>
+
+          <div class="card pricing-card featured">
+            <span class="popular-pill" data-i18n="popular">Phổ biến nhất</span>
+            <div>
+              <h3>Growth Web + AI Bot</h3>
+              <div class="price">$499</div>
+              <div class="price-sub" data-i18n="p2_sub">~11.900.000đ • Thanh toán 1 lần</div>
+              <ul class="feature-list">
+                <li><span class="check">✓</span><span data-i18n="p2_f1">Website đa trang (tối đa 5 trang) chuẩn thương hiệu</span></li>
+                <li><span class="check">✓</span><span data-i18n="p2_f2">Tích hợp Chatbot AI tư vấn & đặt lịch 24/7</span></li>
+                <li><span class="check">✓</span><span data-i18n="p2_f3">Tự động gửi thông báo khi có khách mới</span></li>
+                <li><span class="check">✓</span><span data-i18n="p2_f4">Hỗ trợ kỹ thuật miễn phí 30 ngày</span></li>
+              </ul>
+            </div>
+            <a href="#contact" class="btn btn-primary" onclick="selectPlan('Growth Web + AI Bot ($499)')" data-i18n="choose_plan">Chọn gói này</a>
+          </div>
+
+          <div class="card pricing-card">
+            <div>
+              <h3>Monthly Care & AI Ops</h3>
+              <div class="price">$99<span style="font-size:1rem;color:var(--muted)">/mo</span></div>
+              <div class="price-sub" data-i18n="p3_sub">~2.400.000đ/tháng • Hủy bất cứ lúc nào</div>
+              <ul class="feature-list">
+                <li><span class="check">✓</span><span data-i18n="p3_f1">Quản trị hosting, bảo mật & sao lưu hàng tuần</span></li>
+                <li><span class="check">✓</span><span data-i18n="p3_f2">Cập nhật nội dung, khuyến mãi không giới hạn</span></li>
+                <li><span class="check">✓</span><span data-i18n="p3_f3">Tối ưu kịch bản AI & báo cáo chuyển đổi tháng</span></li>
+                <li><span class="check">✓</span><span data-i18n="p3_f4">Hỗ trợ ưu tiên trong ngày</span></li>
+              </ul>
+            </div>
+            <a href="#contact" class="btn btn-secondary" onclick="selectPlan('Monthly Care & AI Ops ($99/mo)')" data-i18n="choose_plan">Chọn gói này</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="proc_title">Quy trình 4 bước tinh gọn</h2>
+          <p data-i18n="proc_sub">Không họp hành rườm rà. Tập trung ra sản phẩm nhanh để bạn sớm thu hút khách hàng.</p>
+        </div>
+        <div class="process-grid">
+          <div class="card">
+            <div class="step-num">01</div>
+            <h3 data-i18n="s1_t">Nhận yêu cầu</h3>
+            <p data-i18n="s1_d">Gửi thông tin doanh nghiệp, dịch vụ và mục tiêu trong 15 phút.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">02</div>
+            <h3 data-i18n="s2_t">Bản mẫu 24h</h3>
+            <p data-i18n="s2_d">Xem bản giao diện chạy thử trực tiếp trên điện thoại và máy tính.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">03</div>
+            <h3 data-i18n="s3_t">Hoàn thiện & AI</h3>
+            <p data-i18n="s3_d">Gắn form đặt lịch, chatbot AI, tối ưu tốc độ và chỉnh sửa theo góp ý.</p>
+          </div>
+          <div class="card">
+            <div class="step-num">04</div>
+            <h3 data-i18n="s4_t">Bàn giao & Chạy</h3>
+            <p data-i18n="s4_d">Gắn tên miền chính thức, hướng dẫn sử dụng và bắt đầu đón khách.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-wrap">
+          <div>
+            <h2 style="font-size:2rem;margin-bottom:14px;" data-i18n="c_title">Nhận bản thiết kế mẫu miễn phí cho doanh nghiệp của bạn</h2>
+            <p style="color:var(--muted);margin-bottom:24px;" data-i18n="c_desc">
+              Để lại thông tin bên cạnh. Chúng tôi sẽ phân tích hiện trạng và gửi lại đề xuất kèm bản demo sơ bộ trong vòng 24 giờ — hoàn toàn không ràng buộc.
+            </p>
+            <ul class="feature-list">
+              <li><span class="check">✓</span><span>Email: <a href="mailto:ducduy14ngochoi@gmail.com" style="text-decoration:underline;">ducduy14ngochoi@gmail.com</a></span></li>
+              <li><span class="check">✓</span><span>Zalo / Hotline: <a href="https://zalo.me/0886826805" target="_blank" style="text-decoration:underline;">0886 826 805</a></span></li>
+              <li><span class="check">✓</span><span data-i18n="c_loc">Làm việc từ xa toàn cầu (Việt Nam & Quốc tế)</span></li>
+            </ul>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;">
+              <a href="https://zalo.me/0886826805" target="_blank" class="btn btn-primary">Nhắn Zalo ngay</a>
+              <a href="tel:0886826805" class="btn btn-secondary">Gọi 0886 826 805</a>
+            </div>
+          </div>
+          <form id="leadForm">
+            <div class="form-group">
+              <label for="name" data-i18n="f_name">Họ tên / Tên doanh nghiệp</label>
+              <input id="name" required placeholder="VD: Nha khoa Minh Tâm" />
+            </div>
+            <div class="form-group">
+              <label for="contactInfo" data-i18n="f_contact">Email hoặc Số Zalo</label>
+              <input id="contactInfo" required placeholder="name@company.com / 09xx..." />
+            </div>
+            <div class="form-group">
+              <label for="plan" data-i18n="f_plan">Gói dịch vụ quan tâm</label>
+              <select id="plan">
+                <option>Starter Landing Page ($299)</option>
+                <option selected>Growth Web + AI Bot ($499)</option>
+                <option>Monthly Care & AI Ops ($99/mo)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="notes" data-i18n="f_notes">Mô tả ngắn nhu cầu của bạn</label>
+              <textarea id="notes" rows="3" placeholder="VD: Cần làm website mới có đặt lịch khám và tư vấn giá tự động..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;" data-i18n="f_submit">Gửi yêu cầu nhận Demo miễn phí</button>
+            <div class="toast" id="formToast"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="faq_title">Câu hỏi thường gặp</h2>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary data-i18n="q1">Tôi chưa có nội dung hay hình ảnh thì có làm được không?</summary>
+            <p data-i18n="a1">Hoàn toàn được. Chúng tôi hỗ trợ biên tập toàn bộ nội dung bán hàng (copywriting) và chọn lọc hình ảnh phù hợp với ngành nghề của bạn.</p>
+          </details>
+          <details>
+            <summary data-i18n="q2">Tôi có toàn quyền sở hữu mã nguồn và tên miền không?</summary>
+            <p data-i18n="a2">Có 100%. Sau khi hoàn tất thanh toán, toàn bộ mã nguồn, tài khoản hosting và tên miền đều đứng tên doanh nghiệp của bạn.</p>
+          </details>
+          <details>
+            <summary data-i18n="q3">Chi phí duy trì hàng năm là bao nhiêu?</summary>
+            <p data-i18n="a3">Nếu bạn tự quản trị, chi phí chỉ gồm tên miền (~250k–350k/năm) và hosting miễn phí trên Cloudflare/Netlify/Vercel. Nếu muốn đội ngũ chăm sóc trọn gói, bạn có thể chọn gói $99/tháng.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 VelaCraft Digital. All rights reserved. • <a href="../ops/crm-tracker.html" style="text-decoration:underline;">Internal CRM</a>
+    </div>
+  </footer>
+
+  <script>
+    const i18n = {
+      en: {
+        nav_demos: "Live Demos", nav_pricing: "Pricing", nav_process: "Process", nav_cta: "Get Free Demo",
+        hero_badge: "4 slots open this month — 72-hour delivery",
+        hero_title: 'High-Converting Websites & <span class="gradient-text">AI Automation</span> for Small Businesses',
+        hero_desc: "Helping clinics, restaurants, spas, and local brands book more clients online and automate 24/7 customer inquiries without hiring an IT team.",
+        hero_btn1: "Explore 3 Live Demos", hero_btn2: "View Transparent Pricing",
+        m1: "First live draft delivery", m2: "Mobile & speed score", m3: "AI lead capture & booking",
+        demos_title: "Interactive Live Demos",
+        demos_sub: "Click any project to test the responsive UI, booking flows, and AI automation live.",
+        d1_title: "Dental Clinic Site + AI Booking Bot",
+        d1_desc: "Medical-grade UI, transparent pricing, doctor booking form, and 24/7 AI receptionist.",
+        d2_title: "Specialty Coffee Site + Interactive Menu",
+        d2_desc: "Filterable menu, mobile pre-order cart preview, and instant table reservation.",
+        d3_title: "AI Lead & Operations Automation Hub",
+        d3_desc: "Live simulation of AI lead qualification, instant email replies, and CRM syncing.",
+        open_demo: "Open Live Demo →",
+        pricing_title: "Productized Pricing, Zero Hidden Fees",
+        pricing_sub: "50% upfront to start, 50% only when you love the result and we launch.",
+        popular: "Most Popular", choose_plan: "Choose This Plan",
+        p1_sub: "One-time payment", p1_f1: "1 high-converting mobile-first landing page",
+        p1_f2: "Lead form connected to Email / Google Sheets", p1_f3: "Speed & foundational SEO optimization", p1_f4: "72-hour delivery with 2 revision rounds",
+        p2_sub: "One-time payment", p2_f1: "Multi-page brand website (up to 5 pages)",
+        p2_f2: "24/7 AI Chatbot for Q&A and appointment booking", p2_f3: "Instant lead notifications to your inbox", p2_f4: "30 days of free technical support",
+        p3_sub: "Cancel anytime", p3_f1: "Hosting, security & weekly backups managed",
+        p3_f2: "Unlimited content & promo updates", p3_f3: "Monthly AI tuning & conversion report", p3_f4: "Priority same-day support",
+        proc_title: "Simple 4-Step Process", proc_sub: "No endless meetings. Fast execution so you start getting leads sooner.",
+        s1_t: "Quick Brief", s1_d: "Share your business details and goals in 15 minutes.",
+        s2_t: "24h Draft", s2_d: "Review an interactive prototype on mobile and desktop.",
+        s3_t: "Polish & AI", s3_d: "Connect booking forms, AI chat, and apply your feedback.",
+        s4_t: "Launch", s4_d: "Connect your custom domain and start capturing leads.",
+        c_title: "Get a Free Custom Demo for Your Business",
+        c_desc: "Leave your details and we will send a tailored proposal plus a mini preview within 24 hours — zero obligation.",
+        c_loc: "Serving clients worldwide (Remote)",
+        f_name: "Your Name / Business Name", f_contact: "Email or WhatsApp / Zalo",
+        f_plan: "Interested Package", f_notes: "Tell us briefly what you need",
+        f_submit: "Request Free Demo",
+        faq_title: "Frequently Asked Questions",
+        q1: "What if I don't have copy or photos yet?", a1: "No problem. We write conversion-focused copy and curate clean visuals tailored to your niche.",
+        q2: "Do I own 100% of the code and domain?", a2: "Yes. Upon final payment, you own the full source code, domain, and hosting accounts.",
+        q3: "What are the ongoing costs?", a3: "Only your domain (~$12/year) with free static hosting on Cloudflare/Netlify/Vercel, or optional $99/mo managed care."
+      }
+    };
+
+    const viDefaults = {};
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      viDefaults[el.dataset.i18n] = el.innerHTML;
+    });
+
+    let currentLang = 'vi';
+    document.getElementById('langToggle').addEventListener('click', () => {
+      currentLang = currentLang === 'vi' ? 'en' : 'vi';
+      document.documentElement.lang = currentLang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        el.innerHTML = currentLang === 'en' ? (i18n.en[key] || viDefaults[key]) : viDefaults[key];
+      });
+    });
+
+    function selectPlan(planName) {
+      document.getElementById('plan').value = planName;
+    }
+
+    document.getElementById('leadForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const contact = document.getElementById('contactInfo').value.trim();
+      const plan = document.getElementById('plan').value;
+      const notes = document.getElementById('notes').value.trim();
+
+      // Save lead to localStorage so it also shows up in the Internal CRM if opened on same origin
+      const leads = JSON.parse(localStorage.getItem('velacraft_crm_leads') || '[]');
+      leads.unshift({
+        id: Date.now(),
+        business: name,
+        contact: contact,
+        niche: 'Inbound Web',
+        package: plan,
+        value: plan.includes('499') ? 499 : plan.includes('299') ? 299 : 99,
+        status: 'New Lead',
+        notes: notes || 'Submitted via agency website',
+        date: new Date().toISOString().slice(0, 10)
+      });
+      localStorage.setItem('velacraft_crm_leads', JSON.stringify(leads));
+
+      const toast = document.getElementById('formToast');
+      toast.style.display = 'block';
+      toast.textContent = currentLang === 'en'
+        ? `Thanks ${name}! Your request for ${plan} has been recorded. We'll reach out via ${contact} within 24 hours.`
+        : `Cảm ơn ${name}! Yêu cầu gói ${plan} đã được ghi nhận. Chúng tôi sẽ liên hệ qua ${contact} trong vòng 24 giờ.`;
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

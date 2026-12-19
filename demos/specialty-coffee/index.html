@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kafein Specialty Roastery — Cà Phê Rang Xay & Đặt Trước Online</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf6f0;
+      --card: #ffffff;
+      --ink: #271c15;
+      --muted: #6f5b4d;
+      --accent: #b45309;
+      --accent-dark: #92400e;
+      --border: #eadfce;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+    header { background: rgba(250,246,240,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 30; }
+    .nav { height: 70px; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-weight: 800; font-size: 1.25rem; letter-spacing: -0.02em; }
+    .btn {
+      padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 0.9rem;
+      border: none; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-ghost { background: transparent; color: var(--ink); border: 1px solid var(--border); }
+
+    .hero {
+      padding: 68px 0 48px; text-align: center;
+    }
+    .hero h1 { font-size: clamp(2rem, 4.5vw, 3.2rem); line-height: 1.12; margin-bottom: 14px; }
+    .hero p { color: var(--muted); max-width: 600px; margin: 0 auto 24px; }
+
+    .tabs { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
+    .tab {
+      padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--card); font-weight: 700; font-size: 0.88rem; cursor: pointer; color: var(--muted);
+    }
+    .tab.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    .layout { display: grid; grid-template-columns: 1.55fr 0.85fr; gap: 28px; align-items: start; padding-bottom: 72px; }
+    .menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .item {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 20px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .item-tag { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+    .item h3 { font-size: 1.08rem; margin-bottom: 6px; }
+    .item p { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; }
+    .item-foot { display: flex; justify-content: space-between; align-items: center; }
+    .price { font-weight: 800; font-size: 1.05rem; }
+
+    .cart {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 24px; position: sticky; top: 90px;
+    }
+    .cart-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px dashed var(--border); font-size: 0.92rem; }
+    .total-row { display: flex; justify-content: space-between; font-weight: 800; font-size: 1.15rem; margin: 16px 0; }
+    input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 10px; font-family: inherit; }
+    .order-ok { display: none; margin-top: 12px; padding: 12px; border-radius: 10px; background: #ecfdf5; color: #065f46; font-size: 0.88rem; font-weight: 600; }
+
+    @media (max-width: 860px) {
+      .layout, .menu-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="logo">☕ Kafein Roastery</div>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <a href="../../website/index.html" class="btn btn-ghost">← Về VelaCraft</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Cà phê rang mộc Đà Lạt,<br>đặt trước lấy ngay không cần chờ</h1>
+      <p>Chọn món trực tuyến, nhận ly nóng hổi trong 5 phút tại quầy hoặc giao nhanh nội thành.</p>
+    </section>
+
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-cat="all">Tất cả</button>
+      <button class="tab" data-cat="espresso">Espresso</button>
+      <button class="tab" data-cat="coldbrew">Cold Brew</button>
+      <button class="tab" data-cat="pastry">Bánh ngọt</button>
+    </div>
+
+    <div class="layout">
+      <div class="menu-grid" id="menuGrid"></div>
+
+      <aside class="cart">
+        <h3 style="margin-bottom:12px;">Đơn đặt trước của bạn</h3>
+        <div id="cartItems" style="color:var(--muted);font-size:0.9rem;">Chưa có món nào. Hãy chọn món bên trái.</div>
+        <div class="total-row">
+          <span>Tổng cộng</span>
+          <span id="cartTotal">0đ</span>
+        </div>
+        <form id="orderForm">
+          <input id="cName" required placeholder="Tên của bạn" />
+          <input id="cPhone" required placeholder="SĐT nhận thông báo" />
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Đặt trước ngay</button>
+        </form>
+        <div class="order-ok" id="orderOk"></div>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    const menu = [
+      { id: 1, cat: 'espresso', name: 'Flat White Cầu Đất', desc: 'Espresso rang vừa kết hợp sữa tươi thanh trùng béo mịn.', price: 55000 },
+      { id: 2, cat: 'espresso', name: 'Cà Phê Muối Kem Béo', desc: 'Robusta Honey đậm vị cùng lớp kem muối biển mặn nhẹ.', price: 52000 },
+      { id: 3, cat: 'coldbrew', name: 'Cold Brew Cam Sả', desc: 'Ủ lạnh 18 giờ, hương cam vàng tươi mát, ít đắng.', price: 59000 },
+      { id: 4, cat: 'coldbrew', name: 'Cold Brew Nguyên Bản', desc: 'Arabica Sơn La ủ lạnh, hậu vị ngọt thanh tự nhiên.', price: 50000 },
+      { id: 5, cat: 'pastry', name: 'Croissant Bơ Pháp', desc: 'Nướng mới mỗi sáng, vỏ giòn ngàn lớp thơm bơ.', price: 42000 },
+      { id: 6, cat: 'pastry', name: 'Tiramisu Espresso', desc: 'Bánh mềm thơm rượu nhẹ và bột cacao nguyên chất.', price: 65000 }
+    ];
+
+    const cart = {};
+    let activeCat = 'all';
+
+    function formatVND(n) { return n.toLocaleString('vi-VN') + 'đ'; }
+
+    function renderMenu() {
+      const grid = document.getElementById('menuGrid');
+      const items = activeCat === 'all' ? menu : menu.filter(m => m.cat === activeCat);
+      grid.innerHTML = items.map(m => `
+        <article class="item">
+          <div>
+            <div class="item-tag">${m.cat}</div>
+            <h3>${m.name}</h3>
+            <p>${m.desc}</p>
+          </div>
+          <div class="item-foot">
+            <span class="price">${formatVND(m.price)}</span>
+            <button class="btn btn-primary" onclick="addToCart(${m.id})">+ Thêm</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function addToCart(id) {
+      cart[id] = (cart[id] || 0) + 1;
+      renderCart();
+    }
+
+    function removeOne(id) {
+      if (cart[id] > 1) cart[id]--; else delete cart[id];
+      renderCart();
+    }
+
+    function renderCart() {
+      const box = document.getElementById('cartItems');
+      const entries = Object.entries(cart);
+      if (!entries.length) {
+        box.innerHTML = 'Chưa có món nào. Hãy chọn món bên trái.';
+        document.getElementById('cartTotal').textContent = '0đ';
+        return;
+      }
+      let total = 0;
+      box.innerHTML = entries.map(([id, qty]) => {
+        const item = menu.find(m => m.id === Number(id));
+        total += item.price * qty;
+        return `<div class="cart-row">
+          <span>${item.name} × ${qty}</span>
+          <span>
+            <strong>${formatVND(item.price * qty)}</strong>
+            <button onclick="removeOne(${id})" style="margin-left:8px;border:none;background:#fee2e2;color:#991b1b;padding:2px 7px;border-radius:6px;cursor:pointer;">-</button>
+          </span>
+        </div>`;
+      }).join('');
+      document.getElementById('cartTotal').textContent = formatVND(total);
+    }
+
+    document.querySelectorAll('.tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCat = btn.dataset.cat;
+        renderMenu();
+      });
+    });
+
+    document.getElementById('orderForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!Object.keys(cart).length) {
+        alert('Vui lòng chọn ít nhất 1 món trước khi đặt!');
+        return;
+      }
+      const name = document.getElementById('cName').value.trim();
+      const total = document.getElementById('cartTotal').textContent;
+      const ok = document.getElementById('orderOk');
+      ok.style.display = 'block';
+      ok.textContent = `✓ Đã nhận đơn ${total} cho ${name}! Quầy đang pha chế, sẵn sàng sau 5 phút.`;
+    });
+
+    renderMenu();
+  </script>
+</body>
+</html>

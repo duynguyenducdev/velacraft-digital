@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LeadFlow AI — Demo Tự Động Hóa Khách Hàng & Tính ROI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090d16;
+      --panel: #111827;
+      --border: rgba(255,255,255,0.09);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #6366f1;
+      --cyan: #22d3ee;
+      --green: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 24px; }
+    header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 28px; }
+    .logo { font-weight: 800; font-size: 1.2rem; display: flex; align-items: center; gap: 10px; }
+    .btn {
+      padding: 11px 18px; border-radius: 10px; font-weight: 700; border: none; cursor: pointer;
+      font-size: 0.92rem; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), #4f46e5); color: #fff; }
+    .btn-ghost { background: var(--panel); color: var(--text); border: 1px solid var(--border); }
+
+    .grid-2 { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
+    h2 { font-size: 1.3rem; margin-bottom: 8px; }
+    .sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 20px; }
+
+    .pipeline { display: grid; gap: 12px; margin-bottom: 20px; }
+    .node {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 16px; border-radius: 12px; background: #0b1120; border: 1px solid var(--border);
+      transition: 0.25s;
+    }
+    .node.active { border-color: var(--cyan); box-shadow: 0 0 0 1px var(--cyan); }
+    .node.done { border-color: var(--green); }
+    .status { font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: rgba(148,163,184,0.15); color: var(--muted); }
+    .node.active .status { background: rgba(34,211,238,0.18); color: var(--cyan); }
+    .node.done .status { background: rgba(16,185,129,0.18); color: var(--green); }
+
+    .log-box {
+      background: #050810; border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px; font-family: monospace; font-size: 0.82rem; color: #cbd5e1;
+      height: 170px; overflow-y: auto; white-space: pre-wrap;
+    }
+
+    .slider-group { margin-bottom: 18px; }
+    .slider-head { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 6px; }
+    input[type=range] { width: 100%; accent-color: var(--accent); }
+    .roi-result {
+      background: linear-gradient(135deg, rgba(99,102,241,0.2), rgba(34,211,238,0.12));
+      border: 1px solid rgba(99,102,241,0.4); border-radius: 14px; padding: 20px; margin-top: 16px;
+    }
+    .roi-big { font-size: 2rem; font-weight: 800; color: #fff; }
+
+    @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">⚡ LeadFlow AI Operations</div>
+      <a href="../../website/index.html" class="btn btn-ghost">← Về VelaCraft Digital</a>
+    </header>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2>Mô phỏng Luồng Tự Động Hóa AI</h2>
+        <p class="sub">Bấm nút bên dưới để xem cách hệ thống tự xử lý 1 khách hàng mới trong 4 giây mà không cần nhân viên trực.</p>
+
+        <div style="margin-bottom:18px;display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-primary" id="runBtn" onclick="runWorkflow()">▶ Chạy thử 1 khách hàng mới</button>
+          <button class="btn btn-ghost" onclick="resetWorkflow()">Đặt lại</button>
+        </div>
+
+        <div class="pipeline">
+          <div class="node" id="n1">
+            <div><strong>1. Webhook Thu Lead</strong><div style="font-size:0.82rem;color:var(--muted);">Nhận dữ liệu từ Website / Facebook Form</div></div>
+            <span class="status">Chờ</span>
+          </div>
+          <div class="node" id="n2">
+            <div><strong>2. AI Phân Loại & Chấm Điểm</strong><div style="font-size:0.82rem;color:var(--muted);">Đánh giá nhu cầu nóng/ấm & soạn phản hồi cá nhân hóa</div></div>
+            <span class="status">Chờ</span>
+          </div>
+          <div class="node" id="n3">
+            <div><strong>3. Gửi Email / Zalo Tự Động</strong><div style="font-size:0.82rem;color:var(--muted);">Phản hồi khách trong 30 giây kèm link đặt lịch</div></div>
+            <span class="status">Chờ</span>
+          </div>
+          <div class="node" id="n4">
+            <div><strong>4. Đồng Bộ Google Sheets & Báo Sale</strong><div style="font-size:0.82rem;color:var(--muted);">Lưu CRM & gửi thông báo Telegram/Slack cho chủ shop</div></div>
+            <span class="status">Chờ</span>
+          </div>
+        </div>
+
+        <div class="log-box" id="logBox">// Sẵn sàng chạy mô phỏng quy trình AI...</div>
+      </section>
+
+      <section class="card">
+        <h2>Máy Tính Tiết Kiệm (ROI)</h2>
+        <p class="sub">Tính số giờ và chi phí doanh nghiệp tiết kiệm được mỗi tháng nhờ tự động hóa.</p>
+
+        <div class="slider-group">
+          <div class="slider-head"><span>Số tin nhắn / khách hỏi mỗi ngày</span><strong id="vLeads">25</strong></div>
+          <input type="range" id="rLeads" min="5" max="150" value="25" oninput="calcROI()" />
+        </div>
+        <div class="slider-group">
+          <div class="slider-head"><span>Phút xử lý thủ công / khách</span><strong id="vMins">8 phút</strong></div>
+          <input type="range" id="rMins" min="2" max="20" value="8" oninput="calcROI()" />
+        </div>
+        <div class="slider-group">
+          <div class="slider-head"><span>Chi phí nhân sự theo giờ (USD)</span><strong id="vRate">$6/giờ</strong></div>
+          <input type="range" id="rRate" min="3" max="40" value="6" oninput="calcROI()" />
+        </div>
+
+        <div class="roi-result">
+          <div style="font-size:0.84rem;color:#a5b4fc;font-weight:700;">TIẾT KIỆM ƯỚC TÍNH MỖI THÁNG</div>
+          <div class="roi-big" id="roiMoney">$600 / tháng</div>
+          <div style="font-size:0.9rem;color:#cbd5e1;margin-top:6px;">
+            Giải phóng <strong id="roiHours">100 giờ</strong> làm việc thủ công mỗi tháng • Hoàn vốn gói Setup ($499) trong <strong id="roiPayback">25 ngày</strong>.
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const sampleLeads = [
+      { name: 'Trần Hoàng Nam', company: 'Nha khoa Tâm Đức', need: 'Cần làm web mới + chatbot tư vấn giá niềng răng' },
+      { name: 'Lê Thu Hà', company: 'An Nhiên Spa', need: 'Muốn tự động nhắn lịch hẹn và nhắc khách quay lại' },
+      { name: 'David Miller', company: 'Peak Fitness Studio', need: 'Need landing page + automated trial class booking' }
+    ];
+
+    function setNode(id, state, label) {
+      const el = document.getElementById(id);
+      el.classList.remove('active', 'done');
+      if (state) el.classList.add(state);
+      el.querySelector('.status').textContent = label;
+    }
+
+    function appendLog(msg) {
+      const box = document.getElementById('logBox');
+      const time = new Date().toLocaleTimeString();
+      box.textContent += `\n[${time}] ${msg}`;
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function resetWorkflow() {
+      ['n1','n2','n3','n4'].forEach(id => setNode(id, '', 'Chờ'));
+      document.getElementById('logBox').textContent = '// Sẵn sàng chạy mô phỏng quy trình AI...';
+    }
+
+    async function runWorkflow() {
+      const btn = document.getElementById('runBtn');
+      btn.disabled = true;
+      resetWorkflow();
+      const lead = sampleLeads[Math.floor(Math.random() * sampleLeads.length)];
+      const wait = ms => new Promise(r => setTimeout(r, ms));
+
+      setNode('n1', 'active', 'Đang nhận...');
+      appendLog(`Webhook nhận lead mới: ${lead.name} (${lead.company})`);
+      await wait(700);
+      setNode('n1', 'done', 'Hoàn tất');
+
+      setNode('n2', 'active', 'AI phân tích...');
+      appendLog(`AI đánh giá: Lead NÓNG (92/100) — Nhu cầu: "${lead.need}"`);
+      await wait(900);
+      setNode('n2', 'done', 'Hoàn tất');
+
+      setNode('n3', 'active', 'Đang gửi...');
+      appendLog(`Đã gửi email/Zalo cá nhân hóa kèm link Demo tới ${lead.name}`);
+      await wait(800);
+      setNode('n3', 'done', 'Hoàn tất');
+
+      setNode('n4', 'active', 'Đồng bộ CRM...');
+      appendLog(`Đã ghi dòng mới vào Google Sheets CRM & báo Telegram cho Sale.`);
+      await wait(600);
+      setNode('n4', 'done', 'Hoàn tất');
+      appendLog(`✓ Quy trình kết thúc thành công trong 3.0 giây.`);
+      btn.disabled = false;
+    }
+
+    function calcROI() {
+      const leads = Number(document.getElementById('rLeads').value);
+      const mins = Number(document.getElementById('rMins').value);
+      const rate = Number(document.getElementById('rRate').value);
+      document.getElementById('vLeads').textContent = leads;
+      document.getElementById('vMins').textContent = mins + ' phút';
+      document.getElementById('vRate').textContent = '$' + rate + '/giờ';
+
+      const hours = Math.round((leads * mins * 30) / 60);
+      const saved = Math.round(hours * rate);
+      const paybackDays = Math.max(3, Math.round((499 / Math.max(saved, 1)) * 30));
+      document.getElementById('roiHours').textContent = hours + ' giờ';
+      document.getElementById('roiMoney').textContent = '$' + saved.toLocaleString('en-US') + ' / tháng';
+      document.getElementById('roiPayback').textContent = paybackDays + ' ngày';
+    }
+    calcROI();
+  </script>
+</body>
+</html>
